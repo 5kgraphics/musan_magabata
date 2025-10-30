@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Musan Magabata - A Journey Through Family History</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #5a3e2b;
+            --secondary-color: #8b6f47;
+            --accent-color: #c9a961;
+            --text-dark: #2c2c2c;
+            --text-light: #f5f0e6;
+            --bg-light: #f9f6f0;
+            --bg-dark: #3a2a1f;
+            --card-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        body.hausa {
+            font-family: 'Noto Sans', sans-serif;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Header Styles */
+        header {
+            background: linear-gradient(rgba(58, 42, 31, 0.95), rgba(58, 42, 31, 0.9)), url('https://picsum.photos/seed/ancientbook/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            color: var(--text-light);
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        header.scrolled {
+            padding: 0.5rem 0;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 0.5rem;
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 400;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .lang-toggle {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid var(--accent-color);
+            color: var(--text-light);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .lang-toggle:hover {
+            background: var(--accent-color);
+            color: var(--text-dark);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(58, 42, 31, 0.7), rgba(58, 42, 31, 0.7)), url('https://i.ibb.co/gMTS9nZy/Screen-Shot-2018-05-09-at-8-00-10-PM.png');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            position: relative;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            padding: 0 2rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 14px 32px;
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid var(--accent-color);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-light);
+            border: 2px solid var(--text-light);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--text-light);
+            color: var(--text-dark);
+        }
+
+        /* Statistics Bar */
+        .stats-bar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            padding: 3rem 0;
+            color: var(--text-light);
+        }
+
+        .stats-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item {
+            animation: fadeInUp 0.8s ease;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* About Section */
+        .about {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-title h2 {
+            font-size: 3.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .about-image {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.5s ease;
+        }
+
+        .about-image:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Book Preview Section */
+        .book-preview {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .book-showcase {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .book-cover {
+            position: relative;
+            width: 300px;
+            height: 450px;
+            perspective: 1000px;
+        }
+
+        .book-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.8s;
+            transform-style: preserve-3d;
+        }
+
+        .book-cover:hover .book-inner {
+            transform: rotateY(15deg);
+        }
+
+        .book-front, .book-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 5px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            overflow: hidden;
+        }
+
+        .book-front {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .book-front h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .book-front p {
+            font-size: 1rem;
+            font-style: italic;
+        }
+
+        .book-back {
+            background-color: var(--bg-light);
+            transform: rotateY(180deg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .book-details {
+            max-width: 500px;
+        }
+
+        .book-details h3 {
+            font-size: 2rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .book-details p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .book-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background-color: var(--bg-light);
+            border-radius: 20px;
+        }
+
+        .meta-item i {
+            color: var(--accent-color);
+        }
+
+        /* Family Tree Section */
+        .family-tree {
+            padding: 100px 0;
+            background: linear-gradient(135deg, #f5f0e6, #e8dfd0);
+        }
+
+        .tree-controls {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tree-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .tree-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .tree-search {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 12px 20px;
+            border: 2px solid var(--secondary-color);
+            border-radius: 25px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.2);
+        }
+
+        .tree-container {
+            background: white;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .tree-visualization {
+            width: 100%;
+            height: 700px;
+            position: relative;
+            overflow: auto;
+            background: radial-gradient(circle at center, #fafafa, #f0f0f0);
+        }
+
+        .tree-svg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .tree-node {
+            position: absolute;
+            background: white;
+            border-radius: 15px;
+            padding: 1rem;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 150px;
+            text-align: center;
+            border: 2px solid transparent;
+        }
+
+        .tree-node:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+            border-color: var(--accent-color);
+        }
+
+        .tree-node.highlighted {
+            border-color: var(--accent-color);
+            box-shadow: 0 0 20px rgba(201, 169, 97, 0.4);
+        }
+
+        .node-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 0.5rem;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+        }
+
+        .node-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .node-name {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .node-dates {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .node-relation {
+            font-size: 0.8rem;
+            color: var(--text-dark);
+            opacity: 0.7;
+        }
+
+        .node-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .node-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .modal-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+        }
+
+        .modal-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-info p {
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-body {
+            line-height: 1.8;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
+        }
+
+        /* Photo Gallery Section */
+        .photo-gallery {
+            padding: 100px 0;
+            background-color: var(--bg-light);
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-top: 3rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            overflow: hidden;
+            border-radius: 15px;
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+            color: white;
+            padding: 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            transform: translateY(0);
+        }
+
+        /* Contact Section */
+        .contact {
+            padding: 100px 0;
+            background-color: white;
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .contact-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+        }
+
+        .contact-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .contact-form {
+            background: var(--bg-light);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--card-shadow);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid transparent;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            background: white;
+            transition: var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--accent-color);
+            box-shadow: 0 0 0 3px rgba(201, 169, 97, 0.2);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(135deg, var(--bg-dark), #1a1a1a);
+            color: var(--text-light);
+            padding: 60px 0 30px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent-color);
+        }
+
+        .footer-column p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-color);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+
+            .about-content,
+            .contact-content {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .book-showcase {
+                flex-direction: column;
+            }
+
+            .tree-visualization {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background: var(--bg-dark);
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding-top: 2rem;
+                transition: left 0.3s ease;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links li {
+                margin: 1rem 0;
+            }
+
+            .header-actions {
+                display: none;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title h2 {
+                font-size: 2.5rem;
+            }
+
+            .stats-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .about-features {
+                grid-template-columns: 1fr;
+            }
+
+            .tree-controls {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .tree-search {
+                flex-direction: column;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header id="header">
+        <nav>
+            <a href="#" class="logo">
+                <i class="fas fa-book-open"></i>
+                <span data-en="Musan Magabata" data-ha="Musan Magabata">Musan Magabata</span>
+            </a>
+            <div class="nav-controls">
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" data-en="Home" data-ha="Gida">Home</a></li>
+                    <li><a href="#about" data-en="About" data-ha="Game">About</a></li>
+                    <li><a href="#book" data-en="Book" data-ha="Littafi">Book</a></li>
+                    <li><a href="#family-tree" data-en="Family Tree" data-ha="Bishiyar Iyali">Family Tree</a></li>
+                    <li><a href="#gallery" data-en="Gallery" data-ha="Hotuna">Gallery</a></li>
+                    <li><a href="#contact" data-en="Contact" data-ha="Hulda">Contact</a></li>
+                </ul>
+                <div class="header-actions">
+                    <button class="lang-toggle" id="langToggle">
+                        <i class="fas fa-globe"></i>
+                        <span id="currentLang">EN</span>
+                    </button>
+                </div>
+            </div>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1 data-en="Musan Magabata" data-ha="Musan Magabata">Musan Magabata</h1>
+            <p data-en="A Journey Through Generations: Uncovering the Roots of Our Family" data-ha="Tafiya Ta Tsawon Tsararru: Bincike Tushen Iyalinmu">A Journey Through Generations: Uncovering the Roots of Our Family</p>
+            <div class="hero-buttons">
+                <a href="#book" class="btn" data-en="Explore the Book" data-ha="Bincika Littafin">Explore the Book</a>
+                <a href="#family-tree" class="btn btn-outline" data-en="View Family Tree" data-ha="Duba Bishiyar Iyali">View Family Tree</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Bar -->
+    <section class="stats-bar">
+        <div class="stats-container">
+            <div class="stat-item">
+                <div class="stat-number" data-count="7">0</div>
+                <div class="stat-label" data-en="Generations" data-ha="Tsararru">Generations</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="150">0</div>
+                <div class="stat-label" data-en="Family Members" data-ha="Mambobin Iyali">Family Members</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="1890">0</div>
+                <div class="stat-label" data-en="First Record" data-ha="Rubutun Farko">First Record</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number" data-count="133">0</div>
+                <div class="stat-label" data-en="Years of History" data-ha="Shekarun Tarihi">Years of History</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-en="About the Author" data-ha="Game Da Littafi">About the Author</h2>
+                <p><h2><strong>Kabiru Ahmad Kwalli</strong></h2></p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p data-en="&quot;Musan Magabata&quot; is a profound exploration of family heritage, tracing the intricate branches of a lineage that spans generations. This meticulously researched book delves into the lives, struggles, and triumphs of ancestors who shaped the family's destiny." data-ha="&quot;Musan Magabata&quot; bincike ne mai zurfi game da gadon iyali, bin reshe mai rikitarwa na zuri'ar da ta wuce tsararru. Littafin da aka bincike sosai ya shiga cikin rayuwar, gwagwarmaya, da nasarorin kakannin da suka tsara makomar iyali.">
+                        Kabiru Ahmad Kwalli is the son of Mallam Ahmad Ibrahim, a scholar from Gwani Ibrahim, from Mallam Salihu, from Alhaji Musa, who is the founder of the town of Gude in Kabo Local Government Area of ​​Kano State.
+
+Kabiru Ahmad Kwalli was born in the Gini area of ​​Kano in 1981.
+
+He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior Secondary School, CAS Kano Preparatory School, Kano Technical School, ISCOM University, Benin City. Kabiru Ahmad Kwalli holds a Bachelor of Science in Electrical Engineering and a Diploma in Journalism.
+                    </p>
+                    <p data-en="Through vivid storytelling and historical documentation, the author brings to life the rich tapestry of family history, revealing how the past continues to influence the present. Each chapter unfolds like a time capsule, preserving memories, traditions, and values that have been passed down through the ages." data-ha="Ta hanyar ba da labari mai rai da takardun tarihi, marubucin ya kawo rayuwa da kayan tarihi mai arziki na iyali, yana bayyana yadda tarihi ke ci gaba da tasiri a yanzu. Kowane babi ya bazu kamar akwati na lokaci, yana adana tunawa, al'adu, da darajoji da aka watsa tsawon shekaru.">
+                        Through vivid storytelling and historical documentation, the author brings to life the rich tapestry of family history, revealing how the past continues to influence the present. Each chapter unfolds like a time capsule, preserving memories, traditions, and values that have been passed down through the ages.
+                    </p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div>
+                                <h4 data-en="Historical Records" data-ha="Rubutun Tarihi">Historical Records</h4>
+                                <p data-en="Authentic documents" data-ha="Takardun asali">Authentic documents</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-camera"></i>
+                            </div>
+                            <div>
+                                <h4 data-en="Rare Photos" data-ha="Hotuna Na Wuya">Rare Photos</h4>
+                                <p data-en="Visual heritage" data-ha="Gado na gani">Visual heritage</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-map"></i>
+                            </div>
+                            <div>
+                                <h4 data-en="Migration Maps" data-ha="Hanyomin Hijira">Migration Maps</h4>
+                                <p data-en="Journey patterns" data-ha="Tsarin tafiya">Journey patterns</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div>
+                                <h4 data-en="Certificates" data-ha="Takardun Shediga">Certificates</h4>
+                                <p data-en="Official records" data-ha="Rubutun hukuma">Official records</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <img src="https://i.ibb.co/DHcgBTp8/IMG-20230708-WA0017.jpg" alt="Family History">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Preview Section -->
+    <section class="book-preview" id="book">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-en="Book Preview" data-ha="Binciken Littafi">Book Preview</h2>
+            </div>
+            <div class="book-showcase">
+                <div class="book-cover">
+                    <div class="book-inner">
+                        <div class="book-front">
+                            <h3>Musan Magabata</h3>
+                            <p data-en="A Journey Through Family History" data-ha="Tafiya Ta Cikin Tarihin Iyali">Kabiru Ahmad Kwalli</p>
+                            <div style="margin-top: 2rem;">
+                                <i class="fas fa-tree" style="font-size: 3rem; color: var(--accent-color);"></i>
+                            </div>
+                        </div>
+                        <div class="book-back">
+                            <p data-en="&quot;In the roots of our family tree, we find the strength to grow and the wisdom to flourish.&quot;" data-ha="&quot;A cikin tushen bishiyar iyali, mun sami karfi don girma da hikima don bunƙasa.&quot;">
+                                "In the roots of our family tree, we find the strength to grow and the wisdom to flourish."
+                            </p>
+                            <p style="margin-top: 1rem; font-style: italic;" data-en="- From the Introduction" data-ha="- Daga Gabatarwa">- From the Introduction</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="book-details">
+                    <h3 data-en="Musan Magabata" data-ha="Gano Gadonka">Musan Magabata</h3>
+                    <p data-en="&quot;Musan Magabata&quot; offers readers a unique window into the past, combining historical research with personal narratives to create a compelling account of family evolution." data-ha="&quot;Musan Magabata&quot; yana ba masu karanta taga na musamman zuwa baya, yana haɗa binciken tarihi da labarai na sirri don ƙirƙirar lissafi mai ƙarfi na ci gaban iyali.">
+                        "Musan Magabata" offers readers a unique window into the past, combining historical research with personal narratives to create a compelling account of family evolution.
+                    </p>
+                    <p data-en="The book is structured around key periods in the family's history, each marked by significant events, migrations, and transformations. Through photographs, documents, and firsthand accounts, readers can trace the family's journey from its origins to the present day." data-ha="Littafin an tsara shi a kusa da lokuta masu mahimmanci a tarihin iyali, kowannensu yana da alamomin tarurruka masu mahimmanci, hijira, da canji. Ta hanyar hotuna, takardun, da asusun farko, masu karanta suna iya bin tafiyar iyali daga asalinsa zuwa yau.">
+                        The book is structured around key periods in the family's history, each marked by significant events, migrations, and transformations. Through photographs, documents, and firsthand accounts, readers can trace the family's journey from its origins to the present day.
+                    </p>
+                    <div class="book-meta">
+                        <div class="meta-item">
+                            <i class="fas fa-file-alt"></i>
+                            <span data-en="320 Pages" data-ha="Shafuka 1320">1320 Pages</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-calendar"></i>
+                            <span data-en="2023 Edition" data-ha="Bugun 2025">2025 Edition</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-language"></i>
+                            <span data-en="Hausa" data-ha="Turanci/Hausa">Hausa</span>
+                        </div>
+                        <div class="meta-item">
+                            <i class="fas fa-bookmark"></i>
+                            <span data-en="Hardcover" data-ha="Mai Kauri">Hardcover</span>
+                        </div>
+                    </div>
+                    <div style="margin-top: 2rem;">
+                        <a href="https://paystack.shop/pay/-7s3cl08r7" class="btn" data-en="Purchase Now" data-ha="Sayi Yanzu">Purchase Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Family Tree Section -->
+    <section class="family-tree" id="family-tree">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-en="Interactive Family Tree" data-ha="Bishiyar Iyali Ta Hulɗa">Interactive Family Tree</h2>
+            </div>
+            <div class="tree-controls">
+                <button class="tree-btn" id="zoomInBtn">
+                    <i class="fas fa-search-plus"></i>
+                    <span data-en="Zoom In" data-ha="Kusa">Zoom In</span>
+                </button>
+                <button class="tree-btn" id="zoomOutBtn">
+                    <i class="fas fa-search-minus"></i>
+                    <span data-en="Zoom Out" data-ha="Nesa">Zoom Out</span>
+                </button>
+                <button class="tree-btn" id="resetViewBtn">
+                    <i class="fas fa-undo"></i>
+                    <span data-en="Reset View" data-ha="Sake Saita">Reset View</span>
+                </button>
+                <button class="tree-btn" id="downloadTreeBtn">
+                    <i class="fas fa-download"></i>
+                    <span data-en="Download PDF" data-ha="Zazzage PDF">Download PDF</span>
+                </button>
+            </div>
+            <div class="tree-search">
+                <input type="text" class="search-input" id="treeSearch" placeholder="Search family members...">
+                <button class="tree-btn" id="searchBtn">
+                    <i class="fas fa-search"></i>
+                    <span data-en="Search" data-ha="Bincika">Search</span>
+                </button>
+            </div>
+            <div class="tree-container">
+                <div class="tree-visualization" id="treeVisualization">
+                    <svg class="tree-svg" id="treeSvg"></svg>
+                    <!-- Family tree nodes will be generated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery Section -->
+    <section class="photo-gallery" id="gallery">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-en="Family Gallery" data-ha="Hotunan Iyali">Family Gallery</h2>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/0RBKhXm0/musan-magabata-56.jpg" alt="Family Photo">
+                    <div class="gallery-overlay">
+                        <h4 data-en="Family Reunion 1950" data-ha="Haduwar Iyali 1950">Family Reunion 1950</h4>
+                        <p data-en="First generation gathering" data-ha="Taron tsararru na farko">First generation gathering</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/HTPBbSFH/IMG-20230708-WA0012.jpg" alt="Family Photo">
+                    <div class="gallery-overlay">
+                        <h4 data-en="Wedding Ceremony" data-ha="Bikin Aure">Wedding Ceremony</h4>
+                        <p data-en="Traditional celebration" data-ha="Bikin gargajiya">Traditional celebration</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/jBXP8NM/musan-magabata-60.jpg" alt="Family Photo">
+                    <div class="gallery-overlay">
+                        <h4 data-en="Ancestral Home" data-ha="Gidan Kakanni">Ancestral Home</h4>
+                        <p data-en="Original family residence" data-ha="Mazaunin iyali na asali">Original family residence</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/Dfv247Lt/musan-magabata-65.jpg" alt="Family Photo">
+                    <div class="gallery-overlay">
+                        <h4 data-en="Harvest Festival" data-ha="Bikin Girbi">Harvest Festival</h4>
+                        <p data-en="Annual family tradition" data-ha="Al'adar iyali ta shekara-shekara">Annual family tradition</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/vvckBpJW/musan-magabata-15.jpg" alt="Family Photo">
+                    <div class="gallery-overlay">
+                        <h4 data-en="Elders Council" data-ha="Kakakin Tsofaffi">Elders Council</h4>
+                        <p data-en="Community leadership" data-ha="Shugabancin al'umma">Community leadership</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://i.ibb.co/NdrpsG27/musan-magabata-4.jpg
+" alt="Family Photo">
+                    <div class="gallery-overlay">
+                        <h4 data-en="Cultural Ceremony" data-ha="Bikin Al'adu">Cultural Ceremony</h4>
+                        <p data-en="Preserving traditions" data-ha="Kiyaye al'adu">Preserving traditions</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2 data-en="Get in Touch" data-ha="Tuntube">Get in Touch</h2>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4 data-en="Address" data-ha="Adireshi">Address</h4>
+                            <p>Kwalli Sabuwar Kofa, Kano State, Nigeria</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4 data-en="Phone" data-ha="Lambar waya">Phone</h4>
+                            <p>+234 80 3423 3954</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div class="contact-text">
+                            <h4 data-en="Email" data-ha="Imel">Email</h4>
+                            <p>kabirukwalli80@gmail.com.com</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="name" data-en="Your Name" data-ha="Sunanka">Your Name</label>
+                            <input type="text" id="name" name="name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email" data-en="Your Email" data-ha="Imelinka">Your Email</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="subject" data-en="Subject" data-ha="Batun">Subject</label>
+                            <input type="text" id="subject" name="subject" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message" data-en="Message" data-ha="Sako">Message</label>
+                            <textarea id="message" name="message" required></textarea>
+                        </div>
+                        <button type="submit" class="btn" data-en="Send Message" data-ha="Aika Sako">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Musan Magabata</h3>
+                    <p data-en="A journey through generations, preserving the stories that shape our identity and connect us to our roots." data-ha="Tafiya ta tsawon tsararru, adana labarun da suka tsara muhalabinta kuma suna haɗa mu da tushenmu.">
+                        A journey through generations, preserving the stories that shape our identity and connect us to our roots.
+                    </p>
+                </div>
+                <div class="footer-column">
+                    <h3 data-en="Quick Links" data-ha="Hanyoyin Sauran">Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home" data-en="Home" data-ha="Gida">Home</a></li>
+                        <li><a href="#about" data-en="About" data-ha="Game">About</a></li>
+                        <li><a href="#book" data-en="Book" data-ha="Littafi">Book</a></li>
+                        <li><a href="#family-tree" data-en="Family Tree" data-ha="Bishiyar Iyali">Family Tree</a></li>
+                        <li><a href="#gallery" data-en="Gallery" data-ha="Hotuna">Gallery</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <!-- <h3 data-en="Resources" data-ha="Kayan Aiki">Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#" data-en="Research Methodology" data-ha="Hanyar Bincike">Research Methodology</a></li>
+                        <li><a href="#" data-en="Genealogy Tools" data-ha="Kayan Bincikan Zuri'a">Genealogy Tools</a></li>
+                        <li><a href="#" data-en="Historical Archives" data-ha="Archiv Tarihi">Historical Archives</a></li>
+                        <li><a href="#" data-en="Community Forum" data-ha="Dandalin Al'umma">Community Forum</a></li>
+                    </ul> -->
+                </div>
+                <!-- <div class="footer-column">
+                    <h3 data-en="Newsletter" data-ha="Wasikar Sadarwa">Newsletter</h3>
+                    <p data-en="Subscribe to receive updates on new research findings and upcoming events." data-ha="Shirya don karɓar sabuntawa game da sabbin bincike da abubuwan da suke gabatawa.">
+                        Subscribe to receive updates on new research findings and upcoming events.
+                    </p>
+                    <form id="newsletterForm" style="margin-top: 1rem;">
+                        <input type="email" placeholder="Your email" style="padding: 10px; width: 100%; border-radius: 5px; border: none; margin-bottom: 10px;">
+                        <button type="submit" class="btn" style="width: 100%;" data-en="Subscribe" data-ha="Shirya">Subscribe</button>
+                    </form>
+                </div> -->
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Musan Magabata. <span data-en="All rights reserved" data-ha="Hakki duka an ajiye">All rights reserved</span> | <span data-en="Designed with" data-ha="An tsara da">Designed with</span> <i class="fas fa-heart" style="color: var(--accent-color);"></i> <span data-en="for family heritage" data-ha="don gadon iyali">by 5k Graphic Studio</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Node Modal -->
+    <div class="node-modal" id="nodeModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-photo">
+                    <img id="modalPhoto" src="" alt="Family Member">
+                </div>
+                <div class="modal-info">
+                    <h3 id="modalName"></h3>
+                    <p id="modalDates"></p>
+                    <p id="modalRelation"></p>
+                </div>
+            </div>
+            <div class="modal-body">
+                <h4 data-en="Biography" data-ha="Tarihin Rayuwa">Biography</h4>
+                <p id="modalBio"></p>
+                <h4 style="margin-top: 1rem;" data-en="Achievements" data-ha="Nasuwa">Achievements</h4>
+                <p id="modalAchievements"></p>
+                <h4 style="margin-top: 1rem;" data-en="Family" data-ha="Iyali">Family</h4>
+                <p id="modalFamily"></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Language Management
+        let currentLanguage = localStorage.getItem('language') || 'en';
+        const langToggle = document.getElementById('langToggle');
+        const currentLangSpan = document.getElementById('currentLang');
+
+        // Language toggle functionality
+        langToggle.addEventListener('click', () => {
+            currentLanguage = currentLanguage === 'en' ? 'ha' : 'en';
+            localStorage.setItem('language', currentLanguage);
+            currentLangSpan.textContent = currentLanguage.toUpperCase();
+            updateLanguage();
+            
+            // Add font family for Hausa
+            if (currentLanguage === 'ha') {
+                document.body.classList.add('hausa');
+            } else {
+                document.body.classList.remove('hausa');
+            }
+        });
+
+        function updateLanguage() {
+            document.querySelectorAll('[data-en][data-ha]').forEach(element => {
+                if (element.tagName === 'INPUT' || element.tagName === 'TEXTAREA') {
+                    element.placeholder = element.getAttribute(`data-${currentLanguage}`);
+                } else {
+                    element.textContent = element.getAttribute(`data-${currentLanguage}`);
+                }
+            });
+        }
+
+        // Initialize language
+        currentLangSpan.textContent = currentLanguage.toUpperCase();
+        if (currentLanguage === 'ha') {
+            document.body.classList.add('hausa');
+        }
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+        
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            menuToggle.innerHTML = navLinks.classList.contains('active') 
+                ? '<i class="fas fa-times"></i>' 
+                : '<i class="fas fa-bars"></i>';
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+
+        // Header scroll effect
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            if (window.scrollY > 100) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 70,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Animated Counter for Statistics
+        const animateCounter = (element, target) => {
+            let current = 0;
+            const increment = target / 100;
+            const timer = setInterval(() => {
+                current += increment;
+                if (current >= target) {
+                    element.textContent = target;
+                    clearInterval(timer);
+                } else {
+                    element.textContent = Math.floor(current);
+                }
+            }, 20);
+        };
+
+        // Initialize counters when in view
+        const observerOptions = {
+            threshold: 0.5
+        };
+
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = parseInt(entry.target.getAttribute('data-count'));
+                    animateCounter(entry.target, target);
+                    counterObserver.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.stat-number').forEach(counter => {
+            counterObserver.observe(counter);
+        });
+
+        // Family Tree Data
+        const familyData = [
+            {
+                id: 1,
+                name: "Khalid Musan",
+                birth: "1890",
+                death: "1965",
+                relation: "Great Grandfather",
+                bio: "Founder of the Musan lineage. A respected community leader who established the family's ancestral home and laid the foundation for future generations.",
+                achievements: "Established the first family trading post, served as community elder for 30 years, built the ancestral homestead.",
+                family: "Married to Amina Musan. Father of Hassan, Fatima, and three other children.",
+                photo: "https://picsum.photos/seed/khalid/200/200.jpg",
+                x: 400,
+                y: 50,
+                generation: 1
+            },
+            {
+                id: 2,
+                name: "Amina Musan",
+                birth: "1895",
+                death: "1970",
+                relation: "Great Grandmother",
+                bio: "Known for her wisdom and storytelling. Preserved many of the family's oral traditions and cultural practices.",
+                achievements: "Preserved family oral history, taught traditional crafts to younger generations, established family traditions.",
+                family: "Married to Khalid Musan. Mother of Hassan, Fatima, and three other children.",
+                photo: "https://picsum.photos/seed/amina/200/200.jpg",
+                x: 200,
+                y: 50,
+                generation: 1
+            },
+            {
+                id: 3,
+                name: "Hassan Musan",
+                birth: "1920",
+                death: "1995",
+                relation: "Grandfather",
+                bio: "Expanded the family's agricultural holdings and established trade relationships with neighboring communities.",
+                achievements: "Doubled family land holdings, established trade routes, served as regional council member.",
+                family: "Son of Khalid and Amina. Married to Fatima. Father of Yusuf, Aisha, and four other children.",
+                photo: "https://picsum.photos/seed/hassan/200/200.jpg",
+                x: 300,
+                y: 200,
+                generation: 2,
+                parents: [1, 2]
+            },
+            {
+                id: 4,
+                name: "Fatima Musan",
+                birth: "1925",
+                death: "2000",
+                relation: "Grandmother",
+                bio: "A skilled artisan who taught traditional crafts to younger generations and preserved cultural heritage.",
+                achievements: "Master weaver and potter, taught over 50 apprentices, preserved traditional designs.",
+                family: "Daughter of Khalid and Amina. Married to Hassan. Mother of Yusuf, Aisha, and four other children.",
+                photo: "https://picsum.photos/seed/fatima/200/200.jpg",
+                x: 500,
+                y: 200,
+                generation: 2,
+                parents: [1, 2]
+            },
+            {
+                id: 5,
+                name: "Yusuf Musan",
+                birth: "1950",
+                death: "2010",
+                relation: "Father",
+                bio: "First in the family to pursue higher education. Became a respected teacher and community advocate.",
+                achievements: "First university graduate, established two schools, served as education director for 20 years.",
+                family: "Son of Hassan and Fatima. Married to Zainab. Father of Amara, Ibrahim, and Fatima.",
+                photo: "https://picsum.photos/seed/yusuf/200/200.jpg",
+                x: 250,
+                y: 350,
+                generation: 3,
+                parents: [3, 4]
+            },
+            {
+                id: 6,
+                name: "Zainab Musan",
+                birth: "1952",
+                relation: "Mother",
+                bio: "A healthcare worker who dedicated her life to improving medical services in rural areas.",
+                achievements: "Established rural clinic, served over 10,000 patients, trained 20 healthcare workers.",
+                family: "Married to Yusuf Musan. Mother of Amara, Ibrahim, and Fatima.",
+                photo: "https://picsum.photos/seed/zainab/200/200.jpg",
+                x: 450,
+                y: 350,
+                generation: 3,
+                parents: [3, 4]
+            },
+            {
+                id: 7,
+                name: "Amara Musan",
+                birth: "1975",
+                relation: "Author",
+                bio: "Historian and genealogist. Author of 'Musan Magabata' and other works on family heritage.",
+                achievements: "Published 5 books on family history, established family archive, received heritage preservation award.",
+                family: "Daughter of Yusuf and Zainab. Married with two children.",
+                photo: "https://picsum.photos/seed/amara/200/200.jpg",
+                x: 350,
+                y: 500,
+                generation: 4,
+                parents: [5, 6]
+            }
+        ];
+
+        // Family Tree Visualization
+        const treeVisualization = document.getElementById('treeVisualization');
+        const treeSvg = document.getElementById('treeSvg');
+        const nodeModal = document.getElementById('nodeModal');
+        const modalClose = document.getElementById('modalClose');
+        const treeSearch = document.getElementById('treeSearch');
+        const searchBtn = document.getElementById('searchBtn');
+        const zoomInBtn = document.getElementById('zoomInBtn');
+        const zoomOutBtn = document.getElementById('zoomOutBtn');
+        const resetViewBtn = document.getElementById('resetViewBtn');
+        const downloadTreeBtn = document.getElementById('downloadTreeBtn');
+        
+        let zoomLevel = 1;
+        
+        const renderFamilyTree = () => {
+            // Clear existing content
+            treeVisualization.innerHTML = '';
+            treeSvg.innerHTML = '';
+            
+            // Draw SVG connections
+            familyData.forEach(person => {
+                if (person.parents) {
+                    person.parents.forEach(parentId => {
+                        const parent = familyData.find(p => p.id === parentId);
+                        if (parent) {
+                            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+                            
+                            const x1 = parent.x + 75;
+                            const y1 = parent.y + 60;
+                            const x2 = person.x + 75;
+                            const y2 = person.y + 60;
+                            
+                            const midY = (y1 + y2) / 2;
+                            
+                            const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
+                            
+                            line.setAttribute('d', d);
+                            line.setAttribute('stroke', '#8b6f47');
+                            line.setAttribute('stroke-width', '2');
+                            line.setAttribute('fill', 'none');
+                            line.setAttribute('opacity', '0.6');
+                            
+                            treeSvg.appendChild(line);
+                        }
+                    });
+                }
+            });
+            
+            // Draw nodes
+            familyData.forEach(person => {
+                const node = document.createElement('div');
+                node.className = 'tree-node';
+                node.style.left = `${person.x}px`;
+                node.style.top = `${person.y}px`;
+                node.dataset.personId = person.id;
+                
+                node.innerHTML = `
+                    <div class="node-photo">
+                        <img src="${person.photo}" alt="${person.name}">
+                    </div>
+                    <div class="node-name">${person.name}</div>
+                    <div class="node-dates">${person.birth} - ${person.death || 'Present'}</div>
+                    <div class="node-relation">${person.relation}</div>
+                `;
+                
+                node.addEventListener('click', () => {
+                    showNodeModal(person);
+                });
+                
+                treeVisualization.appendChild(node);
+            });
+        };
+
+        const showNodeModal = (person) => {
+            document.getElementById('modalPhoto').src = person.photo;
+            document.getElementById('modalName').textContent = person.name;
+            document.getElementById('modalDates').textContent = `${person.birth} - ${person.death || 'Present'}`;
+            document.getElementById('modalRelation').textContent = person.relation;
+            document.getElementById('modalBio').textContent = person.bio;
+            document.getElementById('modalAchievements').textContent = person.achievements;
+            document.getElementById('modalFamily').textContent = person.family;
+            
+            nodeModal.classList.add('active');
+        };
+
+        modalClose.addEventListener('click', () => {
+            nodeModal.classList.remove('active');
+        });
+
+        nodeModal.addEventListener('click', (e) => {
+            if (e.target === nodeModal) {
+                nodeModal.classList.remove('active');
+            }
+        });
+
+        // Search functionality
+        const searchFamily = () => {
+            const searchTerm = treeSearch.value.toLowerCase();
+            
+            document.querySelectorAll('.tree-node').forEach(node => {
+                node.classList.remove('highlighted');
+            });
+            
+            if (searchTerm) {
+                const found = familyData.find(person => 
+                    person.name.toLowerCase().includes(searchTerm) ||
+                    person.relation.toLowerCase().includes(searchTerm)
+                );
+                
+                if (found) {
+                    const node = document.querySelector(`[data-person-id="${found.id}"]`);
+                    if (node) {
+                        node.classList.add('highlighted');
+                        node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    }
+                }
+            }
+        };
+
+        searchBtn.addEventListener('click', searchFamily);
+        treeSearch.addEventListener('keyup', (e) => {
+            if (e.key === 'Enter') {
+                searchFamily();
+            }
+        });
+
+        // Zoom controls
+        zoomInBtn.addEventListener('click', () => {
+            zoomLevel = Math.min(zoomLevel + 0.1, 2);
+            treeVisualization.style.transform = `scale(${zoomLevel})`;
+        });
+
+        zoomOutBtn.addEventListener('click', () => {
+            zoomLevel = Math.max(zoomLevel - 0.1, 0.5);
+            treeVisualization.style.transform = `scale(${zoomLevel})`;
+        });
+
+        resetViewBtn.addEventListener('click', () => {
+            zoomLevel = 1;
+            treeVisualization.style.transform = `scale(${zoomLevel})`;
+            treeVisualization.scrollLeft = 0;
+            treeVisualization.scrollTop = 0;
+        });
+
+        downloadTreeBtn.addEventListener('click', () => {
+            alert('Family tree PDF download feature would be implemented here.');
+        });
+
+        // Initialize family tree
+        renderFamilyTree();
+
+        // Contact form submission
+        document.getElementById('contactForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+            
+            // Here you would normally send the data to a server
+            const successMsg = currentLanguage === 'ha' 
+                ? `Godiya, ${name}! Sakonka ya karba. Muna dawo da ku a ${email} ba da jimawa ba.`
+                : `Thank you, ${name}! Your message has been received. We'll get back to you at ${email} soon.`;
+            
+            alert(successMsg);
+            
+            // Reset form
+            document.getElementById('contactForm').reset();
+        });
+
+        // Newsletter form submission
+        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const email = e.target.querySelector('input[type="email"]').value;
+            
+            const successMsg = currentLanguage === 'ha'
+                ? `Godiya don yin rajista da ${email}! Zaku karɓi sabuntawarmu na baya-bayan nan.`
+                : `Thank you for subscribing with ${email}! You'll receive our latest updates.`;
+            
+            alert(successMsg);
+            
+            // Reset form
+            e.target.reset();
+        });
+
+        // Gallery lightbox functionality
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const img = item.querySelector('img');
+                const lightbox = document.createElement('div');
+                lightbox.style.cssText = `
+                    position: fixed;
+                    top: 0;
+                    left: 0;
+                    width: 100%;
+                    height: 100%;
+                    background: rgba(0, 0, 0, 0.9);
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                    z-index: 3000;
+                    cursor: pointer;
+                `;
+                
+                const lightboxImg = document.createElement('img');
+                lightboxImg.src = img.src;
+                lightboxImg.style.cssText = `
+                    max-width: 90%;
+                    max-height: 90%;
+                    border-radius: 10px;
+                `;
+                
+                lightbox.appendChild(lightboxImg);
+                document.body.appendChild(lightbox);
+                
+                lightbox.addEventListener('click', () => {
+                    document.body.removeChild(lightbox);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
