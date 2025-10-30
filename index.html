@@ -6,6 +6,12 @@
     <title>Musan Magabata - A Journey Through Family History</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Open+Sans:wght@300;400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script type="text/javascript" src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script type="text/javascript">
+        (function() {
+            emailjs.init("YOUR_PUBLIC_KEY"); // You'll need to replace this with your actual public key
+        })();
+    </script>
     <style>
         :root {
             --primary-color: #5a3e2b;
@@ -455,7 +461,7 @@
             color: var(--accent-color);
         }
 
-        /* Family Tree Section */
+        /* Family Tree Section - NEW DESIGN */
         .family-tree {
             padding: 100px 0;
             background: linear-gradient(135deg, #f5f0e6, #e8dfd0);
@@ -525,50 +531,118 @@
             width: 100%;
             height: 700px;
             position: relative;
-            overflow: auto;
+            overflow: hidden;
             background: radial-gradient(circle at center, #fafafa, #f0f0f0);
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
 
-        .tree-svg {
-            position: absolute;
-            top: 0;
-            left: 0;
+        .circular-tree {
+            position: relative;
             width: 100%;
             height: 100%;
-            pointer-events: none;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .tree-center {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-light);
+            text-align: center;
+            padding: 1rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 10;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .tree-center:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+
+        .tree-center-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-color);
+        }
+
+        .tree-center-text {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .tree-ring {
+            position: absolute;
+            border: 2px dashed var(--secondary-color);
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+
+        .tree-ring-1 {
+            width: 300px;
+            height: 300px;
+        }
+
+        .tree-ring-2 {
+            width: 500px;
+            height: 500px;
+        }
+
+        .tree-ring-3 {
+            width: 700px;
+            height: 700px;
         }
 
         .tree-node {
             position: absolute;
+            width: 120px;
+            height: 120px;
             background: white;
-            border-radius: 15px;
-            padding: 1rem;
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0.5rem;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             cursor: pointer;
             transition: var(--transition);
-            min-width: 150px;
-            text-align: center;
-            border: 2px solid transparent;
+            border: 3px solid transparent;
+            z-index: 5;
         }
 
         .tree-node:hover {
-            transform: translateY(-5px);
+            transform: scale(1.1);
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
             border-color: var(--accent-color);
+            z-index: 20;
         }
 
         .tree-node.highlighted {
             border-color: var(--accent-color);
             box-shadow: 0 0 20px rgba(201, 169, 97, 0.4);
+            z-index: 20;
         }
 
         .node-photo {
-            width: 80px;
-            height: 80px;
+            width: 60px;
+            height: 60px;
             border-radius: 50%;
-            margin: 0 auto 0.5rem;
             overflow: hidden;
-            border: 3px solid var(--accent-color);
+            border: 2px solid var(--accent-color);
+            margin-bottom: 0.3rem;
         }
 
         .node-photo img {
@@ -580,95 +654,67 @@
         .node-name {
             font-weight: 600;
             color: var(--primary-color);
-            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
         }
 
         .node-dates {
-            font-size: 0.85rem;
+            font-size: 0.7rem;
             color: var(--secondary-color);
-            margin-bottom: 0.3rem;
         }
 
-        .node-relation {
-            font-size: 0.8rem;
-            color: var(--text-dark);
-            opacity: 0.7;
-        }
-
-        .node-modal {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 0, 0, 0.8);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 2000;
-        }
-
-        .node-modal.active {
-            display: flex;
-        }
-
-        .modal-content {
-            background: white;
-            border-radius: 20px;
-            padding: 2rem;
-            max-width: 600px;
-            width: 90%;
-            max-height: 80vh;
-            overflow-y: auto;
-            position: relative;
-        }
-
-        .modal-header {
-            display: flex;
-            align-items: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-            padding-bottom: 1rem;
-            border-bottom: 2px solid var(--bg-light);
-        }
-
-        .modal-photo {
-            width: 100px;
-            height: 100px;
-            border-radius: 50%;
-            overflow: hidden;
-            border: 3px solid var(--accent-color);
-        }
-
-        .modal-photo img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-        }
-
-        .modal-info h3 {
-            color: var(--primary-color);
-            margin-bottom: 0.5rem;
-        }
-
-        .modal-info p {
-            color: var(--secondary-color);
-            margin-bottom: 0.3rem;
-        }
-
-        .modal-body {
-            line-height: 1.8;
-        }
-
-        .modal-close {
+        .tree-connection {
             position: absolute;
-            top: 1rem;
-            right: 1rem;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            color: var(--text-dark);
-            cursor: pointer;
+            background: var(--secondary-color);
+            transform-origin: center;
+            z-index: 1;
+        }
+
+        .tree-legend {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 1rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            z-index: 30;
+        }
+
+        .legend-title {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.3rem;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 15px;
+            height: 15px;
+            border-radius: 50%;
+        }
+
+        .generation-1 {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+        }
+
+        .generation-2 {
+            background: #8b6f47;
+        }
+
+        .generation-3 {
+            background: #a08060;
+        }
+
+        .generation-4 {
+            background: #b59079;
         }
 
         /* Photo Gallery Section */
@@ -810,6 +856,25 @@
             min-height: 150px;
         }
 
+        .form-status {
+            margin-top: 1rem;
+            padding: 10px;
+            border-radius: 5px;
+            display: none;
+        }
+
+        .form-status.success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .form-status.error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
         /* Footer */
         footer {
             background: linear-gradient(135deg, var(--bg-dark), #1a1a1a);
@@ -857,6 +922,83 @@
             text-align: center;
             padding-top: 30px;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Modal Styles */
+        .node-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+        }
+
+        .node-modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--bg-light);
+        }
+
+        .modal-photo {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 3px solid var(--accent-color);
+        }
+
+        .modal-photo img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .modal-info h3 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-info p {
+            color: var(--secondary-color);
+            margin-bottom: 0.3rem;
+        }
+
+        .modal-body {
+            line-height: 1.8;
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-dark);
+            cursor: pointer;
         }
 
         /* Animations */
@@ -1159,7 +1301,7 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
         </div>
     </section>
 
-    <!-- Family Tree Section -->
+    <!-- Family Tree Section - NEW DESIGN -->
     <section class="family-tree" id="family-tree">
         <div class="container">
             <div class="section-title">
@@ -1192,8 +1334,43 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
             </div>
             <div class="tree-container">
                 <div class="tree-visualization" id="treeVisualization">
-                    <svg class="tree-svg" id="treeSvg"></svg>
-                    <!-- Family tree nodes will be generated by JavaScript -->
+                    <div class="circular-tree" id="circularTree">
+                        <!-- Tree rings for visual guidance -->
+                        <div class="tree-ring tree-ring-1"></div>
+                        <div class="tree-ring tree-ring-2"></div>
+                        <div class="tree-ring tree-ring-3"></div>
+                        
+                        <!-- Center of the tree -->
+                        <div class="tree-center" id="treeCenter">
+                            <div class="tree-center-icon">
+                                <i class="fas fa-tree"></i>
+                            </div>
+                            <div class="tree-center-text" data-en="Musan Family" data-ha="Iyali Musan">Musan Family</div>
+                        </div>
+                        
+                        <!-- Family tree nodes will be generated by JavaScript -->
+                    </div>
+                    
+                    <!-- Legend -->
+                    <div class="tree-legend">
+                        <div class="legend-title" data-en="Generations" data-ha="Tsararru">Generations</div>
+                        <div class="legend-item">
+                            <div class="legend-color generation-1"></div>
+                            <span data-en="1st Generation" data-ha="Tsarin Farko">1st Generation</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color generation-2"></div>
+                            <span data-en="2nd Generation" data-ha="Tsarin Biyu">2nd Generation</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color generation-3"></div>
+                            <span data-en="3rd Generation" data-ha="Tsarin Uku">3rd Generation</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color generation-4"></div>
+                            <span data-en="4th Generation" data-ha="Tsarin Hudu">4th Generation</span>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -1242,8 +1419,7 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
                     </div>
                 </div>
                 <div class="gallery-item">
-                    <img src="https://i.ibb.co/NdrpsG27/musan-magabata-4.jpg
-" alt="Family Photo">
+                    <img src="https://i.ibb.co/NdrpsG27/musan-magabata-4.jpg" alt="Family Photo">
                     <div class="gallery-overlay">
                         <h4 data-en="Cultural Ceremony" data-ha="Bikin Al'adu">Cultural Ceremony</h4>
                         <p data-en="Preserving traditions" data-ha="Kiyaye al'adu">Preserving traditions</p>
@@ -1285,7 +1461,7 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
                         </div>
                         <div class="contact-text">
                             <h4 data-en="Email" data-ha="Imel">Email</h4>
-                            <p>kabirukwalli80@gmail.com.com</p>
+                            <p>kabirukwalli80@gmail.com</p>
                         </div>
                     </div>
                 </div>
@@ -1308,6 +1484,7 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
                             <textarea id="message" name="message" required></textarea>
                         </div>
                         <button type="submit" class="btn" data-en="Send Message" data-ha="Aika Sako">Send Message</button>
+                        <div id="formStatus" class="form-status"></div>
                     </form>
                 </div>
             </div>
@@ -1335,24 +1512,7 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
                     </ul>
                 </div>
                 <div class="footer-column">
-                    <!-- <h3 data-en="Resources" data-ha="Kayan Aiki">Resources</h3>
-                    <ul class="footer-links">
-                        <li><a href="#" data-en="Research Methodology" data-ha="Hanyar Bincike">Research Methodology</a></li>
-                        <li><a href="#" data-en="Genealogy Tools" data-ha="Kayan Bincikan Zuri'a">Genealogy Tools</a></li>
-                        <li><a href="#" data-en="Historical Archives" data-ha="Archiv Tarihi">Historical Archives</a></li>
-                        <li><a href="#" data-en="Community Forum" data-ha="Dandalin Al'umma">Community Forum</a></li>
-                    </ul> -->
                 </div>
-                <!-- <div class="footer-column">
-                    <h3 data-en="Newsletter" data-ha="Wasikar Sadarwa">Newsletter</h3>
-                    <p data-en="Subscribe to receive updates on new research findings and upcoming events." data-ha="Shirya don karɓar sabuntawa game da sabbin bincike da abubuwan da suke gabatawa.">
-                        Subscribe to receive updates on new research findings and upcoming events.
-                    </p>
-                    <form id="newsletterForm" style="margin-top: 1rem;">
-                        <input type="email" placeholder="Your email" style="padding: 10px; width: 100%; border-radius: 5px; border: none; margin-bottom: 10px;">
-                        <button type="submit" class="btn" style="width: 100%;" data-en="Subscribe" data-ha="Shirya">Subscribe</button>
-                    </form>
-                </div> -->
             </div>
             <div class="footer-bottom">
                 <p>&copy; 2025 Musan Magabata. <span data-en="All rights reserved" data-ha="Hakki duka an ajiye">All rights reserved</span> | <span data-en="Designed with" data-ha="An tsara da">Designed with</span> <i class="fas fa-heart" style="color: var(--accent-color);"></i> <span data-en="for family heritage" data-ha="don gadon iyali">by 5k Graphic Studio</span></p>
@@ -1388,6 +1548,9 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
     </div>
 
     <script>
+        // Initialize EmailJS with your service ID
+        emailjs.init("YOUR_PUBLIC_KEY"); // Replace with your actual EmailJS public key
+
         // Language Management
         let currentLanguage = localStorage.getItem('language') || 'en';
         const langToggle = document.getElementById('langToggle');
@@ -1505,7 +1668,7 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
         const familyData = [
             {
                 id: 1,
-                name: "Khalid Musan",
+                name: "Alhaji Musa",
                 birth: "1890",
                 death: "1965",
                 relation: "Great Grandfather",
@@ -1513,102 +1676,88 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
                 achievements: "Established the first family trading post, served as community elder for 30 years, built the ancestral homestead.",
                 family: "Married to Amina Musan. Father of Hassan, Fatima, and three other children.",
                 photo: "https://picsum.photos/seed/khalid/200/200.jpg",
-                x: 400,
-                y: 50,
                 generation: 1
             },
             {
                 id: 2,
-                name: "Amina Musan",
+                name: "Amina Musa",
                 birth: "1895",
                 death: "1970",
                 relation: "Great Grandmother",
                 bio: "Known for her wisdom and storytelling. Preserved many of the family's oral traditions and cultural practices.",
                 achievements: "Preserved family oral history, taught traditional crafts to younger generations, established family traditions.",
-                family: "Married to Khalid Musan. Mother of Hassan, Fatima, and three other children.",
+                family: "Married to Alhaji Musa. Mother of Hassan, Fatima, and three other children.",
                 photo: "https://picsum.photos/seed/amina/200/200.jpg",
-                x: 200,
-                y: 50,
                 generation: 1
             },
             {
                 id: 3,
-                name: "Hassan Musan",
+                name: "Mallam Salihu",
                 birth: "1920",
                 death: "1995",
                 relation: "Grandfather",
                 bio: "Expanded the family's agricultural holdings and established trade relationships with neighboring communities.",
                 achievements: "Doubled family land holdings, established trade routes, served as regional council member.",
-                family: "Son of Khalid and Amina. Married to Fatima. Father of Yusuf, Aisha, and four other children.",
+                family: "Son of Alhaji Musa and Amina. Married to Fatima. Father of Gwani Ibrahim and four other children.",
                 photo: "https://picsum.photos/seed/hassan/200/200.jpg",
-                x: 300,
-                y: 200,
                 generation: 2,
                 parents: [1, 2]
             },
             {
                 id: 4,
-                name: "Fatima Musan",
+                name: "Fatima Musa",
                 birth: "1925",
                 death: "2000",
                 relation: "Grandmother",
                 bio: "A skilled artisan who taught traditional crafts to younger generations and preserved cultural heritage.",
                 achievements: "Master weaver and potter, taught over 50 apprentices, preserved traditional designs.",
-                family: "Daughter of Khalid and Amina. Married to Hassan. Mother of Yusuf, Aisha, and four other children.",
+                family: "Daughter of Alhaji Musa and Amina. Married to Mallam Salihu. Mother of Gwani Ibrahim and four other children.",
                 photo: "https://picsum.photos/seed/fatima/200/200.jpg",
-                x: 500,
-                y: 200,
                 generation: 2,
                 parents: [1, 2]
             },
             {
                 id: 5,
-                name: "Yusuf Musan",
+                name: "Gwani Ibrahim",
                 birth: "1950",
                 death: "2010",
                 relation: "Father",
                 bio: "First in the family to pursue higher education. Became a respected teacher and community advocate.",
                 achievements: "First university graduate, established two schools, served as education director for 20 years.",
-                family: "Son of Hassan and Fatima. Married to Zainab. Father of Amara, Ibrahim, and Fatima.",
+                family: "Son of Mallam Salihu and Fatima. Married to Zainab. Father of Mallam Ahmad Ibrahim.",
                 photo: "https://picsum.photos/seed/yusuf/200/200.jpg",
-                x: 250,
-                y: 350,
                 generation: 3,
                 parents: [3, 4]
             },
             {
                 id: 6,
-                name: "Zainab Musan",
+                name: "Zainab Musa",
                 birth: "1952",
                 relation: "Mother",
                 bio: "A healthcare worker who dedicated her life to improving medical services in rural areas.",
                 achievements: "Established rural clinic, served over 10,000 patients, trained 20 healthcare workers.",
-                family: "Married to Yusuf Musan. Mother of Amara, Ibrahim, and Fatima.",
+                family: "Married to Gwani Ibrahim. Mother of Mallam Ahmad Ibrahim.",
                 photo: "https://picsum.photos/seed/zainab/200/200.jpg",
-                x: 450,
-                y: 350,
                 generation: 3,
                 parents: [3, 4]
             },
             {
                 id: 7,
-                name: "Amara Musan",
+                name: "Mallam Ahmad Ibrahim",
                 birth: "1975",
-                relation: "Author",
-                bio: "Historian and genealogist. Author of 'Musan Magabata' and other works on family heritage.",
-                achievements: "Published 5 books on family history, established family archive, received heritage preservation award.",
-                family: "Daughter of Yusuf and Zainab. Married with two children.",
+                relation: "Author's Father",
+                bio: "Respected scholar and community leader who continued the family tradition of education and service.",
+                achievements: "Established Islamic schools, served as community elder, published religious texts.",
+                family: "Son of Gwani Ibrahim and Zainab. Father of Kabiru Ahmad Kwalli.",
                 photo: "https://picsum.photos/seed/amara/200/200.jpg",
-                x: 350,
-                y: 500,
                 generation: 4,
                 parents: [5, 6]
             }
         ];
 
-        // Family Tree Visualization
+        // NEW CIRCULAR FAMILY TREE IMPLEMENTATION
+        const circularTree = document.getElementById('circularTree');
         const treeVisualization = document.getElementById('treeVisualization');
-        const treeSvg = document.getElementById('treeSvg');
         const nodeModal = document.getElementById('nodeModal');
         const modalClose = document.getElementById('modalClose');
         const treeSearch = document.getElementById('treeSearch');
@@ -1619,66 +1768,147 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
         const downloadTreeBtn = document.getElementById('downloadTreeBtn');
         
         let zoomLevel = 1;
+        let rotationAngle = 0;
         
-        const renderFamilyTree = () => {
-            // Clear existing content
-            treeVisualization.innerHTML = '';
-            treeSvg.innerHTML = '';
+        // Calculate positions for circular layout
+        const calculateCircularPosition = (index, total, radius) => {
+            const angle = (index / total) * 2 * Math.PI - Math.PI / 2;
+            const x = Math.cos(angle) * radius;
+            const y = Math.sin(angle) * radius;
+            return { x, y };
+        };
+        
+        // Render the circular family tree
+        const renderCircularTree = () => {
+            // Clear existing nodes except center and rings
+            const existingNodes = circularTree.querySelectorAll('.tree-node');
+            existingNodes.forEach(node => node.remove());
             
-            // Draw SVG connections
+            const existingConnections = circularTree.querySelectorAll('.tree-connection');
+            existingConnections.forEach(conn => conn.remove());
+            
+            // Group family members by generation
+            const generations = {};
             familyData.forEach(person => {
-                if (person.parents) {
-                    person.parents.forEach(parentId => {
-                        const parent = familyData.find(p => p.id === parentId);
-                        if (parent) {
-                            const line = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-                            
-                            const x1 = parent.x + 75;
-                            const y1 = parent.y + 60;
-                            const x2 = person.x + 75;
-                            const y2 = person.y + 60;
-                            
-                            const midY = (y1 + y2) / 2;
-                            
-                            const d = `M ${x1} ${y1} C ${x1} ${midY}, ${x2} ${midY}, ${x2} ${y2}`;
-                            
-                            line.setAttribute('d', d);
-                            line.setAttribute('stroke', '#8b6f47');
-                            line.setAttribute('stroke-width', '2');
-                            line.setAttribute('fill', 'none');
-                            line.setAttribute('opacity', '0.6');
-                            
-                            treeSvg.appendChild(line);
-                        }
-                    });
+                if (!generations[person.generation]) {
+                    generations[person.generation] = [];
                 }
+                generations[person.generation].push(person);
             });
             
-            // Draw nodes
-            familyData.forEach(person => {
-                const node = document.createElement('div');
-                node.className = 'tree-node';
-                node.style.left = `${person.x}px`;
-                node.style.top = `${person.y}px`;
-                node.dataset.personId = person.id;
+            // Define radii for each generation
+            const radii = {
+                1: 150,  // First generation - closest to center
+                2: 250,  // Second generation
+                3: 350,  // Third generation
+                4: 450   // Fourth generation - outermost
+            };
+            
+            // Create nodes for each generation
+            Object.keys(generations).forEach(gen => {
+                const generation = parseInt(gen);
+                const members = generations[generation];
+                const radius = radii[generation];
                 
-                node.innerHTML = `
-                    <div class="node-photo">
-                        <img src="${person.photo}" alt="${person.name}">
-                    </div>
-                    <div class="node-name">${person.name}</div>
-                    <div class="node-dates">${person.birth} - ${person.death || 'Present'}</div>
-                    <div class="node-relation">${person.relation}</div>
-                `;
-                
-                node.addEventListener('click', () => {
-                    showNodeModal(person);
+                members.forEach((person, index) => {
+                    const { x, y } = calculateCircularPosition(index, members.length, radius);
+                    
+                    // Create node element
+                    const node = document.createElement('div');
+                    node.className = 'tree-node';
+                    node.style.left = `calc(50% + ${x}px - 60px)`;
+                    node.style.top = `calc(50% + ${y}px - 60px)`;
+                    node.dataset.personId = person.id;
+                    
+                    // Add generation-specific styling
+                    if (generation === 1) {
+                        node.style.border = '3px solid var(--primary-color)';
+                    } else if (generation === 2) {
+                        node.style.border = '3px solid #8b6f47';
+                    } else if (generation === 3) {
+                        node.style.border = '3px solid #a08060';
+                    } else if (generation === 4) {
+                        node.style.border = '3px solid #b59079';
+                    }
+                    
+                    node.innerHTML = `
+                        <div class="node-photo">
+                            <img src="${person.photo}" alt="${person.name}">
+                        </div>
+                        <div class="node-name">${person.name}</div>
+                        <div class="node-dates">${person.birth} - ${person.death || 'Present'}</div>
+                    `;
+                    
+                    node.addEventListener('click', () => {
+                        showNodeModal(person);
+                    });
+                    
+                    circularTree.appendChild(node);
+                    
+                    // Create connections to parents
+                    if (person.parents) {
+                        person.parents.forEach(parentId => {
+                            const parent = familyData.find(p => p.id === parentId);
+                            if (parent) {
+                                createConnection(parent, person, radii[parent.generation], radii[generation]);
+                            }
+                        });
+                    }
                 });
-                
-                treeVisualization.appendChild(node);
             });
         };
-
+        
+        // Create curved connection lines between family members
+        const createConnection = (parent, child, parentRadius, childRadius) => {
+            const parentGen = parent.generation;
+            const childGen = child.generation;
+            
+            // Find positions of parent and child
+            const parentMembers = familyData.filter(p => p.generation === parentGen);
+            const childMembers = familyData.filter(p => p.generation === childGen);
+            
+            const parentIndex = parentMembers.findIndex(p => p.id === parent.id);
+            const childIndex = childMembers.findIndex(p => p.id === child.id);
+            
+            const parentPos = calculateCircularPosition(parentIndex, parentMembers.length, parentRadius);
+            const childPos = calculateCircularPosition(childIndex, childMembers.length, childRadius);
+            
+            // Calculate midpoint for curve
+            const midX = (parentPos.x + childPos.x) / 2;
+            const midY = (parentPos.y + childPos.y) / 2;
+            
+            // Create SVG path for curved connection
+            const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+            svg.classList.add('tree-connection');
+            svg.style.position = 'absolute';
+            svg.style.left = '0';
+            svg.style.top = '0';
+            svg.style.width = '100%';
+            svg.style.height = '100%';
+            svg.style.pointerEvents = 'none';
+            svg.style.zIndex = '1';
+            
+            const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+            
+            // Calculate control points for curve
+            const controlX1 = parentPos.x + (midX - parentPos.x) * 0.5;
+            const controlY1 = parentPos.y + (midY - parentPos.y) * 0.5;
+            const controlX2 = childPos.x + (midX - childPos.x) * 0.5;
+            const controlY2 = childPos.y + (midY - childPos.y) * 0.5;
+            
+            const d = `M ${350 + parentPos.x} ${350 + parentPos.y} C ${350 + controlX1} ${350 + controlY1}, ${350 + controlX2} ${350 + controlY2}, ${350 + childPos.x} ${350 + childPos.y}`;
+            
+            path.setAttribute('d', d);
+            path.setAttribute('stroke', '#8b6f47');
+            path.setAttribute('stroke-width', '2');
+            path.setAttribute('fill', 'none');
+            path.setAttribute('opacity', '0.6');
+            
+            svg.appendChild(path);
+            circularTree.appendChild(svg);
+        };
+        
+        // Show modal with person details
         const showNodeModal = (person) => {
             document.getElementById('modalPhoto').src = person.photo;
             document.getElementById('modalName').textContent = person.name;
@@ -1735,62 +1965,87 @@ He attended Kwalli Primary School, Warure Junior Secondary School, Gwale Senior 
         // Zoom controls
         zoomInBtn.addEventListener('click', () => {
             zoomLevel = Math.min(zoomLevel + 0.1, 2);
-            treeVisualization.style.transform = `scale(${zoomLevel})`;
+            circularTree.style.transform = `scale(${zoomLevel}) rotate(${rotationAngle}deg)`;
         });
 
         zoomOutBtn.addEventListener('click', () => {
             zoomLevel = Math.max(zoomLevel - 0.1, 0.5);
-            treeVisualization.style.transform = `scale(${zoomLevel})`;
+            circularTree.style.transform = `scale(${zoomLevel}) rotate(${rotationAngle}deg)`;
         });
 
         resetViewBtn.addEventListener('click', () => {
             zoomLevel = 1;
-            treeVisualization.style.transform = `scale(${zoomLevel})`;
-            treeVisualization.scrollLeft = 0;
-            treeVisualization.scrollTop = 0;
+            rotationAngle = 0;
+            circularTree.style.transform = `scale(${zoomLevel}) rotate(${rotationAngle}deg)`;
         });
 
         downloadTreeBtn.addEventListener('click', () => {
             alert('Family tree PDF download feature would be implemented here.');
         });
 
-        // Initialize family tree
-        renderFamilyTree();
+        // Initialize circular family tree
+        renderCircularTree();
 
-        // Contact form submission
-        document.getElementById('contactForm').addEventListener('submit', (e) => {
+        // CONTACT FORM FUNCTIONALITY - SEND EMAIL
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
             e.preventDefault();
             
+            const formStatus = document.getElementById('formStatus');
+            const submitBtn = e.target.querySelector('button[type="submit"]');
+            const originalBtnText = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+            submitBtn.disabled = true;
+            formStatus.style.display = 'none';
+            
+            // Get form values
             const name = document.getElementById('name').value;
             const email = document.getElementById('email').value;
             const subject = document.getElementById('subject').value;
             const message = document.getElementById('message').value;
             
-            // Here you would normally send the data to a server
-            const successMsg = currentLanguage === 'ha' 
-                ? `Godiya, ${name}! Sakonka ya karba. Muna dawo da ku a ${email} ba da jimawa ba.`
-                : `Thank you, ${name}! Your message has been received. We'll get back to you at ${email} soon.`;
-            
-            alert(successMsg);
-            
-            // Reset form
-            document.getElementById('contactForm').reset();
-        });
-
-        // Newsletter form submission
-        document.getElementById('newsletterForm').addEventListener('submit', (e) => {
-            e.preventDefault();
-            
-            const email = e.target.querySelector('input[type="email"]').value;
-            
-            const successMsg = currentLanguage === 'ha'
-                ? `Godiya don yin rajista da ${email}! Zaku karɓi sabuntawarmu na baya-bayan nan.`
-                : `Thank you for subscribing with ${email}! You'll receive our latest updates.`;
-            
-            alert(successMsg);
-            
-            // Reset form
-            e.target.reset();
+            // Send email using EmailJS
+            emailjs.send("service_123456", "template_123456", {
+                from_name: name,
+                from_email: email,
+                subject: subject,
+                message: message,
+                to_email: "nurayusuf398@gmail.com"
+            })
+            .then(function(response) {
+                // Success message
+                formStatus.textContent = currentLanguage === 'ha' 
+                    ? `Godiya, ${name}! Sakonka ya aika naso. Muna dawo da ku ba da jimawa ba.`
+                    : `Thank you, ${name}! Your message has been sent successfully. We'll get back to you soon.`;
+                formStatus.className = 'form-status success';
+                formStatus.style.display = 'block';
+                
+                // Reset form
+                document.getElementById('contactForm').reset();
+                
+                // Reset button
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    formStatus.style.display = 'none';
+                }, 5000);
+            }, function(error) {
+                // Error message
+                formStatus.textContent = currentLanguage === 'ha'
+                    ? 'An sami kuskure wajen aika sako. Da fatan za a sake gwadawa.'
+                    : 'There was an error sending your message. Please try again.';
+                formStatus.className = 'form-status error';
+                formStatus.style.display = 'block';
+                
+                // Reset button
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+                
+                console.log('FAILED...', error);
+            });
         });
 
         // Gallery lightbox functionality
